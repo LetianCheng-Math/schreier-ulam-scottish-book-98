@@ -1,0 +1,355 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,amsmath,amssymb,mathtools,microtype,xcolor}
+\usepackage[left=23mm,right=23mm,top=22mm,bottom=22mm]{geometry}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{accent}{HTML}{006B68}
+\definecolor{mist}{HTML}{E6F3F1}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={Two smooth generators on a closed ball},pdfauthor={Letian Cheng}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{15pt}
+\newcommand{\secn}[2]{\newpage{\sffamily\bfseries\fontsize{18}{22}\selectfont #1\quad #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{4pt}{\large\sffamily\bfseries\color{accent}#1\par}\nobreak}
+\newcommand{\eqbox}[1]{\par\begingroup\setlength\fboxsep{7pt}\colorbox{mist}{\makebox[\dimexpr\linewidth-14pt\relax]{$\displaystyle #1$}}\par\endgroup}
+\newcommand{\tagg}[1]{\textsf{\textbf{\color{accent}#1}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{B^\circ}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\proofend}{\hfill$\square$}
+\linespread{1.12}
+\begin{document}
+\color{ink}\fontsize{12.4}{14.9}\selectfont
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\small\bfseries\color{accent}THE SCOTTISH BOOK\quad / \quad PROBLEM 98, FIRST QUESTION\par}
+\smallskip
+{\sffamily\bfseries\fontsize{25}{29}\selectfont Two smooth generators on a closed ball\par}
+{\sffamily\large Letian Cheng\par}
+\medskip
+Fix $n\ge1$ and write $B=\{x\in\R^n:\norm{x}\le1\}$, with interior $\B$.
+Let $\langle A,G\rangle$ be the set of all nonempty finite compositions of
+$A$ and $G$. Smooth maps on $B$ extend smoothly to a neighborhood of $B$.
+All approximations of continuous maps are uniform on the entire closed ball.
+
+\sub{Theorem 1. Smooth approximation with two generators}
+There are two smooth maps $A,G:\R^n\to\R^n$ preserving $B$ such that
+\eqbox{\overline{\langle A,G\rangle\big|_B}^{\,C^0}= C(B,B).}
+We can take $A(x)=e_1/2+x/8$ and $G$ compactly supported. The same
+words are dense in $C^\infty(B,B)$ in the topology of uniform convergence
+of all derivatives. One generator cannot suffice.
+
+\sub{Theorem 2. Exact representation and the boundary}
+For \emph{every} sequence of smooth $F_j:B\to\B$, one can keep this $A$
+and choose a single smooth $G$ so that $F_j\in\langle A,G\rangle|_B$
+for every $j$. The distance of $F_j(B)$ from the boundary may tend to zero.
+
+There also exists a countable family of smooth self-maps of $B$, each
+fixing the boundary pointwise, that belongs to no finitely generated
+semigroup of smooth self-maps of $B$. This obstruction holds on every
+compact smooth manifold of positive dimension with nonempty boundary.
+
+\sub{Why smoothness matters}
+For continuous generators, a theorem of Cook and Ingram and independently
+Subbiah gives exact representation of any countable family on a closed
+cell [5]. The smooth problem has two distinct features. Tiny copies of the
+targets must fit together with control of \emph{all} derivatives. And the
+last step, which restores the size of the output, must respect the boundary.
+We give a construction on pp.~2--3, derivative bounds on p.~4 and the
+obstruction on pp.~5--6.
+
+\smallskip
+{\small\emph{Scope.} The main question concerns arbitrary continuous
+targets. Pages 6--7 discuss the historical wording, the boundary sphere and
+the separate question about injective transformations.\par}
+
+\secn{1}{Where the two maps act}
+Put $e=e_1$, $c=e/2$, $d=-e/2$, and set
+\[
+ A(x)=c+x/8,\qquad T(x)=d+(x-d)/4,\qquad
+ Q(v)=\frac{2v}{1+\norm v^2}.
+\]
+Here $A$ is the first generator. The other two formulas will be used on
+different parts of the second generator $G$. Both $A$ and $T$ send $B$
+into $\B$, and $Q(\R^n)\subset B$ by $2r\le1+r^2$.
+
+\sub{Three prescriptions for $G$}
+Let $K=A^2(B)$, and let $H=\{d\}\cup\bigcup_{i\ge0}T^i(K)$.
+On the following compact sets prescribe
+\[
+\begin{array}{lll}
+ x\in H                & G(x)=T(x)                 & \text{select an index},\\[2pt]
+ x\in B/8              & G(x)=2x                   & \text{amplify},\\[2pt]
+ x\in A(B/8)           & G(x)=Q(64(x-c))           & \text{recover the output}.
+\end{array}
+\]
+Here and below $B/r=\{x/r:x\in B\}$. The first prescription gives
+$G^j A^2=T^j A^2$ on $B$. After one more application of $A$ the input is
+in a ball reserved for index $j\ge1$. In fact
+\eqbox{L_j(x):=A T^j A^2(x)=b_j+r_j x,\quad
+ b_j=\left(\frac7{16}+\frac{17}{128}\,4^{-j}\right)e,\quad
+ r_j=\frac{4^{-j}}{512}.}
+Composition is read from right to left. In particular, $A^2$ means
+$A\circ A$ and the product $A T^j$ means $A\circ T^j$.
+
+\sub{Separation of the prescribed sets}
+The ball $T^i(K)$ has center $(-1/2+(17/16)4^{-i})e$ and radius
+$4^{-i}/64$. Its first coordinate lies in $[35/64,37/64]$ for $i=0$
+and is $<-1/5$ for $i\ge1$. The first coordinates of $A(B/8)$ lie in
+$[31/64,33/64]$.
+
+The enlarged balls $L_j(2B)$ have first coordinates in
+\[
+ \frac7{16}+4^{-j}\left[\frac{33}{256},\frac{35}{256}\right].
+\]
+These intervals are disjoint since $35/4<33$. They and their limit point
+lie in $(43/100,48/100)$. We can thus choose a smooth $G_0$ with the three
+prescriptions, zero throughout this last slab. Multiply each formula by a
+smooth cutoff equal to one on its set, with pairwise disjoint compact
+supports outside the slab. Near $H$ and $B/8$ take supports small enough
+to keep the outputs in $B$. All cutoffs take values in $[0,1]$.
+
+\secn{2}{Exact words and simultaneous approximation}
+On $\B$ the map $Q$ has the smooth right inverse
+\[
+ R(y)=\frac{y}{1+\sqrt{1-\norm y^2}},\qquad
+ \norm{R(y)}<1,\qquad Q(R(y))=y .
+\]
+The last identity follows by substituting
+$\norm{R(y)}^2=(1-\sqrt{1-\norm y^2})/(1+\sqrt{1-\norm y^2})$.
+For each $j$, compactness gives a neighborhood $V_j$ of $B$ inside
+$2\B$ where the extension of $F_j$ still takes values in $\B$.
+
+\sub{A series converging with every derivative}
+Choose a smooth cutoff $\chi_j$ supported compactly in $V_j$, equal to
+one on $B$. Set $h_j=\chi_j R(F_j)/8$ there and zero elsewhere.
+Define $U_j=h_j\circ L_j^{-1}$ on $\R^n$. Choose integers $m_j\ge1$
+so large that
+\[
+ 2^{-m_j}\max_{|\alpha|\le j}\norm{\partial^\alpha U_j}_\infty
+ \le 2^{-j},\qquad
+ G=G_0+\sum_{j\ge1} 2^{-m_j}U_j .
+\]
+For each fixed derivative order the tail converges uniformly, including at
+the accumulation point $7e/16$. Thus $G$ is smooth. The supports lie in
+a common compact set. Each $U_j$ is supported in $L_j(2B)$, hence
+at most one summand is nonzero at each point, and
+$\norm{h_j}_\infty\le1/8$, so $G$ maps $B$ into itself.
+
+\sub{Reading out $F_j$}
+For $x\in B$, the first application of $G$ at $L_j(x)$ returns
+$2^{-m_j}R(F_j(x))/8$. The next $m_j$ iterates double this value and stay
+in $B/8$. Finally $G(A(z))=Q(8z)$ there. This proves
+\eqbox{F_j=\left.G\,A\,G^{m_j+1}\, A\,G^j\,A^2\right|_B
+       \qquad(j\ge1).}
+
+\sub{Choice of a dense sequence}
+Take all rational-coefficient polynomial maps with $\max_B\norm{F_j}<1$.
+They are uniformly dense by first multiplying a target by $1-\delta$
+for $0<\delta<1$,
+then approximating each coordinate to total Euclidean error $<\delta/2$.
+For smooth targets the same argument works up to any prescribed derivative
+order. Extend by a cutoff, convolve with a narrow Gaussian, then truncate
+the resulting entire function's Taylor series on $B$ and perturb finitely
+many coefficients to rationals. Each step allows arbitrarily small error
+in that finite set of norms. Gaussian convolution converges with these
+derivatives since it commutes with differentiation on smooth compactly
+supported functions.
+
+One generator gives a commutative closure by
+continuity of composition, whereas distinct constant maps do not commute.
+\proofend
+
+\secn{3}{Bounds on all derivative orders}
+The approximation pair can be chosen with substantially more regularity.
+Let $M_0=1$, $M_k>0$ and $\mu_k=M_k/M_{k-1}$ nondecreasing, with
+$\sum_{k\ge1}1/\mu_k<\infty$. For a smooth function $u$ on a compact
+set $K$ put
+\[
+ p_{\ell,K}(u)=\sup_{\alpha}
+ \frac{\ell^{|\alpha|}\norm{\partial^\alpha u}_{\infty,K}}{M_{|\alpha|}}
+ \quad(\ell=1,2,\ldots).
+\]
+\tagg{Theorem 3.} Given any such weight $M$, the generators in Theorem 1
+can be chosen with $p_{\ell,K}$ finite for every $\ell$ and compact $K$.
+For instance $\mu_k=k\log^2(k+2)$ gives a single pair in every Gevrey
+class of order $s>1$, since $M_k\le C_s^k(k!)^s$ for suitable $C_s$.
+
+\sub{Cutoffs with these bounds}
+Given a compact set $E$ in a bounded open set $V$, take a small closed
+neighborhood of $E$ inside $V$. Convolve its indicator with the law of the
+sum of independent uniform vectors on cubes $[-a_k,a_k]^n$, where
+\[
+ a_k=\eta d_k/\mu_k,\qquad d_k\ge1,\quad d_k\longrightarrow\infty,
+ \qquad \sum d_k/\mu_k<\infty .
+\]
+Such $d_k$ exist by taking value $m$ on successive blocks starting
+where the tail of $\sum 1/\mu_k$ is at most $2^{-m}$, and value one
+on any initial segment. Small $\eta>0$ keeps the cutoff equal to one on
+$E$ and supported inside $V$.
+
+Each coordinate derivative of a normalized cube measure is a signed
+measure of total variation $1/a_k$. Place $k$ derivatives on the first
+$k$ factors, one on each. The remaining convolution includes an
+$L^1$ density, so each distributional derivative is continuous and bounded by
+$\eta^{-k}M_k/(d_1\cdots d_k)$. This proves all the stated bounds.
+
+\sub{Application to the series}
+Monotonicity and summability give $k/\mu_k\to0$ by summing from
+$\lceil k/2\rceil$ to $k$. Thus analytic functions satisfy the bounds
+locally by the Cauchy estimates. Products preserve them by Leibniz's rule,
+$M_a M_b\le M_{a+b}$ and use of $2\ell$ in both factors. Fixed affine
+changes only rescale $\ell$. For polynomial targets all the formulas
+before cutting off are analytic on the required neighborhoods. Use the
+cutoffs above and enlarge $m_j$ to make
+$2^{-m_j}p_{j,\R^n}(U_j)\le2^{-j}$. The tail from $j=\ell$ onward
+converges in $p_{\ell,\R^n}$, proving the claim.\proofend
+
+For the displayed example of $\mu_k$, convergence follows by the integral
+test. For each $s>1$ one has $\log^2(k+2)\le C_s k^{s-1}$, which gives
+the claimed estimate by multiplication. The argument uses cutoffs and
+does not extend to $M_k=k!$.
+
+\secn{4}{Why exact representation can fail}
+Let $X$ be a compact smooth manifold of positive dimension with
+$\partial X\ne\varnothing$. Choose a smooth collar $(u,t)$ with
+$u\in\partial X$ and $0\le t<1$. For every odd prime $p$ let
+\[
+ P_p(u,t)=(u,t^p)\quad\text{near }t=0 .
+\]
+Interpolate the second coordinate with $t$ by a smooth cutoff equal to
+zero past $t=1/2$ for the $t^p$ term. Use the identity elsewhere.
+
+\sub{Every factor acts diffeomorphically on the boundary}
+Suppose $P_p=f_s\cdots f_1$ with smooth self-maps $f_i$. Write
+$P_p=D C$ at any cut. If $C(u,0)$ were interior, the curve
+$t\mapsto C(u,t)$ would extend through $0$ with values in the interior.
+The collar coordinate of its image by $D$ would be smooth and nonnegative
+for both signs of small $t$, yet equal to $t^p$ for $t\ge0$. This is
+impossible by Taylor's theorem for odd $p$.
+
+Hence every prefix restricts to an injection of $\partial X$ into itself,
+with the corresponding suffix a left inverse. Its tangential differential
+has full rank, so the image is open, and compactness makes it closed.
+There are finitely many boundary components, each mapped onto one
+component, so the injection is onto. The inverse is smooth. Comparing
+successive prefixes gives the assertion for each $f_i$.
+
+\sub{Contact orders multiply on open patches}
+For a boundary-preserving $f$ write $h_f(u,t)$ for the output collar
+coordinate. On any nonempty open boundary patch choose the least $k\ge1$
+for which $\partial_t^k h_f(\cdot,0)$ is not identically zero there.
+After shrinking the patch we have
+\[
+ h_f(u,t)=t^k a(u,t),\qquad a(u,0)>0
+\]
+by Taylor's formula. If no $k$ exists the function vanishes to all orders
+there. This last case precludes a factor in the word above. Indeed the
+preceding prefix hits the patch and its normal coordinate is $O(t)$.
+The flat factor then gives $O(t^N)$ for every $N$, locally uniformly by
+Taylor's formula, and later factors preserve this estimate.
+
+\sub{A finite set of generators misses almost all primes}
+For each candidate generator acting diffeomorphically on $\partial X$
+whose first normal derivative vanishes on some nonempty open patch,
+fix one such patch and its finite $k\ge2$ as above, discarding impossible
+flat factors. In any word for $P_p$ some factor must be of this kind.
+Otherwise the pullbacks by prefixes of the nonzero-derivative sets are
+dense open, giving order one at a common point.
+
+\secn{5}{Consequences and other settings}
+\sub{Finishing the prime obstruction}
+Pull the fixed patch for that occurrence of the generator back by the
+preceding prefix. Within this nonempty open set, shrink successively for
+each other factor using its preceding prefix and the patch argument on
+page 5. All prefixes are boundary diffeomorphisms there. The selected
+order $k$ is unchanged on every smaller patch.
+
+Substitution multiplies the orders. Indeed if the incoming coordinate
+is $t^a b$ and the next factor has order $q$, the new coordinate is
+$t^{aq}b^q$ times a function positive at $t=0$. Thus $p$ is a product
+of positive integers including the chosen $k\ge2$. Primality gives
+$p=k$. A finite generating set provides only finitely many such $k$.
+This proves the second assertion of Theorem 2.\proofend
+
+\sub{Exact generation with Lipschitz maps}
+The \emph{Sierpi\'nski rank} of a semigroup is the least $r$ such that
+each countable subset is contained in a subsemigroup generated by $r$
+elements of the semigroup, or infinity if no such $r$ exists.
+On the closed ball this rank is infinite in the smooth case. It is
+\emph{two} for Lipschitz self-maps, with no restriction on boundary values.
+
+To see this, put $\pi(v)=v/\max(1,\norm v)$. This metric projection
+onto $B$ is $1$-Lipschitz. Replace $Q$ by $\pi$ on page 2, and for
+Lipschitz $F_j:B\to B$ use
+\[
+ h_j(x)=\chi(x)F_j(\pi(x))/8
+\]
+with a smooth cutoff supported inside $2\B$ and equal to one on $B$.
+Now all building blocks are Lipschitz, including the compactly supported
+pieces in $G_0$. Choose $m_j$ to make the sum of the supremum norm and
+the Lipschitz constant of $2^{-m_j}U_j$ at most $2^{-j}$. Then $G$ is
+Lipschitz, and the same word returns $\pi(F_j(x))=F_j(x)$. As on page 3,
+one generator cannot suffice.\proofend
+
+\sub{The literal boundary sphere}
+On $S^n$ with $n\ge1$, even continuous generators cannot form a finite
+dense family under composition. A finite set of integer degrees has only
+finitely many prime divisors among its nonzero entries. Degrees multiply,
+and maps of every prime degree exist by suspending $z\mapsto z^p$ on
+$S^1$. Maps at uniform Euclidean distance less than two are homotopic by
+normalizing their straight-line interpolation. Thus an entire open ball
+about a map of a missing prime degree is missed.
+
+\secn{6}{Historical scope and sources}
+\sub{Which question is answered?}
+Problem 98 of the Scottish Book is signed by J.~Schreier and S.~Ulam.
+The entry has no individual date. Duda [1] places the first 110 entries
+in 1935. Ulam's English text [2] explicitly uses \emph{analytic} for
+infinite differentiability. The first question asks for finitely many
+such self-maps whose finite compositions approximate arbitrary continuous
+self-maps. Theorem 1 answers this on the closed ball in every positive
+dimension, interpreting the number of generators as a free finite integer.
+
+The English text uses \emph{sphere}. The authors' 1934 paper [3, pp.~102--103]
+also uses \emph{Sph\"aren} in its title but explicitly defines $K^{(n)}$
+as the solid ball and distinguishes its boundary $S^{(n-1)}$. This is
+evidence for the ball reading, also adopted in [7]. Page 6 gives the
+opposite answer for the literal boundary sphere. The entry separately
+asks about one-to-one maps. We make no assertion about that question or
+about generators required to be real analytic.
+
+\sub{Relation to earlier work}
+The finite continuous construction of [3] and the two-function interval
+construction of [4] predate the account in [5, Theorems 1.1, 1.2, 1.6].
+The latter records the continuous countable-family theorem on cells.
+The compression of a sequence into shrinking regions has classical
+antecedents. Here the independently chosen numbers of doublings ensure
+derivative control, and normal contact orders explain why the smooth
+analogue of unrestricted exact representation fails. The remark in [6]
+lists the first question as open. That historical remark establishes
+neither present-day priority nor independent verification.
+
+\sub{References}
+{\small
+[1] R.~Duda, \href{https://www.ams.org/bookstore/pspdf/hmath-40-prev.pdf\#page=16}{\emph{Pearls from a Lost City}}, History of Mathematics 40, AMS, 2014, p.~57.
+
+[2] S.~Ulam (ed.), \href{https://www.osti.gov/servlets/purl/7218289\#page=34}{\emph{The Scottish Book}}, Los Alamos report LA-6832, 1977, p.~28, no.~98.
+
+[3] J.~Schreier and S.~Ulam, \href{https://matwbn.icm.edu.pl/ksiazki/fm/fm23/fm2319.pdf}{\"Uber topologische Abbildungen der euklidischen Sph\"aren},
+\emph{Fund. Math.} 23 (1934), 102--118.
+
+[4] V.~Jarn\'ik and V.~Knichal, \href{https://dml.cz/handle/10338.dmlcz/500747}{Sur l'approximation des fonctions continues par les superpositions de deux fonctions}, \emph{Fund. Math.} 24 (1935), 206--208.
+
+[5] K.~D.~Magill, Jr., \href{https://www.mathnet.ru/eng/rm3374}{Recent results and open problems in semigroups of continuous self-maps}, \emph{Russian Math. Surveys} 35:3 (1980), 91--97.
+
+[6] R.~D.~Mauldin (ed.), \href{https://doi.org/10.1007/978-3-319-22897-6}{\emph{The Scottish Book}}, 2nd ed., Birkh\"auser, 2015, p.~183.
+
+[7] Functor Foundation, \href{https://github.com/Functor-Foundation/scottish-book/blob/3b3f0b51282389a4199d029e2d7769605f7503fe/FormalConjectures/ScottishBook/98.lean}{Scottish Book 98, statement and notes}, commit \texttt{3b3f0b5}, 2026.
+\par}
+\end{document}
